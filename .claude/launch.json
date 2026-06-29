@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "toppathologists",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["run", "dev", "--", "-p", "3205"],
+      "port": 3205
+    }
+  ]
+}
