@@ -13,7 +13,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-gold text-white font-semibold hover:bg-gold-light active:bg-gold-dark active:scale-[0.98] hover:scale-[1.04] hover:shadow-xl hover:shadow-gold/35 border border-gold hover:border-gold-light",
+    "bg-gold text-navy-dark font-semibold hover:bg-gold-light active:bg-gold-dark active:scale-[0.98] hover:scale-[1.04] hover:shadow-xl hover:shadow-gold/35 border border-gold hover:border-gold-light",
   secondary:
     "bg-navy text-white font-semibold hover:bg-navy-light active:bg-navy-dark active:scale-[0.98] hover:scale-[1.03] hover:shadow-lg hover:shadow-navy/30 border border-navy",
   "outline-light":
@@ -38,7 +38,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const classes = clsx(
-    "inline-flex items-center justify-center gap-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+    "shine-hover inline-flex items-center justify-center gap-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
     variantClasses[variant],
     sizeClasses[size],
     className,

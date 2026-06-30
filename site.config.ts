@@ -23,8 +23,8 @@ export const siteConfig = {
     "Get an enhanced listing on TopPathologists.com — help patients and referring physicians find your practice when they need pathology expertise.",
 
   // Contact
-  phone: "(866) 317-5489",
-  phoneHref: "tel:+18663175489",
+  phone: "(866) 705-3290",
+  phoneHref: "tel:+18667053290",
   salesEmail: "info@toppathologists.com",
 
   // Analytics

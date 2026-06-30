@@ -1,3 +1,3 @@
 # Non-secret Cloud Run env vars (secrets go in Secret Manager via --set-secrets).
-LEADS_SHEET_ID: ""
+LEADS_SHEET_ID: "1bptsGWCrOkJ1hOFhI2a-dLarZxtuJ7tyYbXwYUqnWiE"
 NEXT_PUBLIC_SITE_URL: "https://toppathologists.com"

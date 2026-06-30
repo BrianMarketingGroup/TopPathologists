@@ -93,16 +93,22 @@ export default function ApplyForm() {
 
   useEffect(() => {
     const validKeys = validLocations.map(locationKey);
+    // Remove keys no longer valid or taken
     const filtered = featuredLocations.filter((k) => validKeys.includes(k) && !takenCities.includes(k));
-    if (filtered.length !== featuredLocations.length) setValue("featuredLocations", filtered);
-  }, [validLocations, featuredLocations, takenCities, setValue]);
+    // Auto-select any new valid cities not already in featuredLocations and not taken
+    const newKeys = validKeys.filter((k) => !takenCities.includes(k) && !featuredLocations.includes(k));
+    const merged = [...filtered, ...newKeys];
+    if (merged.length !== featuredLocations.length || newKeys.length > 0) {
+      setValue("featuredLocations", merged);
+    }
+  }, [validLocations, takenCities, setValue]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const scrollTop = () => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   const goNext = async () => {
     const ok = await trigger(STEP_FIELDS[step] as (keyof ApplyFormData)[]);
     if (ok) {
       const next = step + 1;
-      clearErrors(STEP_FIELDS[next] as (keyof ApplyFormData)[]);
+      clearErrors();
       setStep(next);
       scrollTop();
     } else {
@@ -145,7 +151,7 @@ export default function ApplyForm() {
   };
 
   const inp = (err?: { message?: string }) =>
-    `w-full rounded-lg border px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal/40 transition-all duration-200 hover:border-teal/50 ${err ? "border-red-400 bg-red-50/20" : "border-pearl-dark focus:border-teal"}`;
+    `w-full rounded-lg border px-3.5 py-2.5 text-sm bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-teal/40 transition-all duration-200 hover:border-teal/50 ${err ? "border-red-400 bg-red-50/20" : "border-pearl-dark focus:border-teal"}`;
   const lbl = "block text-sm font-semibold text-navy mb-1.5";
   const err = "text-xs text-red-500 mt-1";
 
@@ -205,7 +211,6 @@ export default function ApplyForm() {
                   state={practiceState}
                   value={practiceCity}
                   onChange={(city) => setValue("practiceCity", city, { shouldValidate: !!city })}
-                  onPickState={(st) => { setValue("practiceState", st); }}
                   error={errors.practiceCity?.message}
                 />
                 {errors.practiceCity && <p className={err}>{errors.practiceCity.message}</p>}
@@ -225,7 +230,7 @@ export default function ApplyForm() {
             </div>
             <div>
               <label className={lbl}>Practice Website</label>
-              <input {...register("website")} placeholder="https://smilestudio.com" className={inp()} />
+              <input {...register("website")} placeholder="https://austinpathology.com" className={inp()} />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -236,7 +241,7 @@ export default function ApplyForm() {
               </div>
               <div>
                 <label className={lbl}>Practice Email *</label>
-                <input {...register("ownerEmail")} type="email" placeholder="info@smilestudio.com" className={inp(errors.ownerEmail)} />
+                <input {...register("ownerEmail")} type="email" placeholder="info@austinpathology.com" className={inp(errors.ownerEmail)} />
                 {errors.ownerEmail && <p className={err}>{errors.ownerEmail?.message}</p>}
               </div>
             </div>
@@ -290,7 +295,6 @@ export default function ApplyForm() {
                             state={currentState}
                             value={locations[i]?.city ?? ""}
                             onChange={(city) => setValue(`locations.${i}.city`, city, { shouldValidate: !!city })}
-                            onPickState={(st) => setValue(`locations.${i}.state`, st)}
                             excludeKeys={excludeKeys}
                           />
                         </div>
@@ -304,8 +308,8 @@ export default function ApplyForm() {
                   );
                 })}
               </div>
-              <button type="button" onClick={() => append({ city: "", state: "" })} className="mt-4 flex items-center gap-2 text-base font-bold text-teal hover:text-navy hover:scale-[1.02] active:scale-[0.99] transition-all duration-200">
-                <Plus className="h-4 w-4" /> Add Another City
+              <button type="button" onClick={() => append({ city: "", state: "" })} className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border-2 border-navy-dark bg-transparent text-navy-dark text-base font-bold hover:bg-navy-dark hover:text-white hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 shadow-sm">
+                <Plus className="h-5 w-5" /> Add Another City
               </button>
             </div>
 
@@ -333,7 +337,7 @@ export default function ApplyForm() {
                     }
                     return (
                       <button key={key} type="button" onClick={() => toggleFeatured(loc)}
-                        className={`w-full flex items-center gap-3 rounded-xl border px-4 py-3 text-sm transition-all duration-200 group ${active ? "bg-gold/10 border-gold" : "bg-white border-pearl-dark hover:border-gold/40 hover:bg-gold/5"}`}>
+                        className={`w-full flex items-center gap-3 rounded-xl border px-4 py-3 text-sm transition-all duration-200 group ${active ? "bg-gold/10 border-gold featured-glow" : "bg-white border-pearl-dark hover:border-gold/40 hover:bg-gold/5"}`}>
                         <span className={`h-5 w-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-all duration-200 ${active ? "bg-gold border-gold" : "border-gray-300 group-hover:border-gold/60"}`}>
                           {active && (
                             <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 12 12">
@@ -388,7 +392,7 @@ export default function ApplyForm() {
             </div>
             <div>
               <label className={lbl}>Insurance Accepted</label>
-              <input {...register("insuranceAccepted")} placeholder="e.g. Delta Dental, MetLife, Cigna, most PPO plans…" className={inp()} />
+              <input {...register("insuranceAccepted")} placeholder="e.g. Aetna, UnitedHealth, Medicare, most major plans…" className={inp()} />
             </div>
 
             <PricingEstimate locations={validLocations} featuredLocations={featuredLocations} />
@@ -418,7 +422,7 @@ export default function ApplyForm() {
             </div>
             <div>
               <label className={lbl}>Email Address *</label>
-              <input {...register("email")} type="email" placeholder="jane@smilestudio.com" className={inp(errors.email)} />
+              <input {...register("email")} type="email" placeholder="jane@austinpathology.com" className={inp(errors.email)} />
               {errors.email && <p className={err}>{errors.email?.message}</p>}
             </div>
             <div>
@@ -525,7 +529,7 @@ export default function ApplyForm() {
             </button>
           ) : <div />}
           {step < 4 ? (
-            <button type="button" onClick={goNext} className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-navy-light hover:scale-[1.04] hover:shadow-lg hover:shadow-navy/30 active:scale-[0.99] transition-all duration-200">
+            <button type="button" onClick={goNext} className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-gold text-navy-dark text-sm font-bold hover:bg-gold-light hover:scale-[1.04] hover:shadow-lg hover:shadow-gold/35 active:scale-[0.99] transition-all duration-200">
               Continue <ChevronRight className="h-4 w-4" />
             </button>
           ) : (

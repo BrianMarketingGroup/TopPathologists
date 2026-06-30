@@ -3,6 +3,7 @@ import { CheckCircle, Star, TrendingUp, Shield, Users, Zap, Award } from "lucide
 import Container from "@/components/Container";
 import Button from "@/components/Button";
 import FadeIn from "@/components/FadeIn";
+import Hero from "@/components/Hero";
 import DirectoryPreview from "@/components/DirectoryPreview";
 import AwardsDinner from "@/components/AwardsDinner";
 import Faq from "@/components/Faq";
@@ -80,51 +81,7 @@ const SPECIALTIES = [
 export default function HomePage() {
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="bg-navy-dark text-white pt-16 pb-0 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 pointer-events-none"
-          style={{ backgroundImage: "radial-gradient(circle at 60% 50%, #0891b2 0%, transparent 55%)" }}
-        />
-        <Container className="relative">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-end">
-            {/* Text */}
-            <div className="py-12 lg:py-20">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-[1.1]">
-                Where Precision Meets<br />
-                <span className="text-teal-light">Patient Discovery.</span>
-              </h1>
-              <p className="text-lg sm:text-xl text-white/75 mb-10 max-w-xl leading-relaxed">
-                TopPathologists.com connects patients and referring physicians with leading pathology
-                practices. A listing puts your expertise in front of people actively searching for
-                pathology care — at the moment they need it most.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Button href="/apply" variant="primary" size="lg">
-                  List Your Practice
-                </Button>
-                <Button href="/how-it-works" variant="outline-light" size="lg">
-                  How It Works
-                </Button>
-              </div>
-            </div>
-            {/* Hero image */}
-            <div className="hidden lg:flex items-end justify-end relative">
-              <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-teal/10 blur-3xl pointer-events-none" />
-              <div className="relative rounded-t-2xl overflow-hidden shadow-2xl w-full max-w-sm ml-auto"
-                style={{ aspectRatio: "4/5" }}>
-                <Image
-                  src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=560&h=700&fit=crop&q=85"
-                  alt="Pathologist in lab"
-                  fill
-                  className="object-cover object-top"
-                  priority
-                  sizes="360px"
-                />
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <Hero />
 
       {/* ── Trust strip ──────────────────────────────────────────────── */}
       <section className="bg-navy py-5 border-y border-navy-light">
@@ -250,29 +207,26 @@ export default function HomePage() {
       </section>
 
       {/* ── Pricing ──────────────────────────────────────────────────── */}
-      <section id="pricing" className="py-24 bg-navy-dark text-white relative overflow-hidden">
+      <section id="pricing" className="py-24 bg-navy-dark text-pearl relative overflow-hidden">
         <div className="absolute inset-0 dot-grid opacity-20 pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-teal/10 blur-3xl rounded-full pointer-events-none" />
         <div className="absolute top-0 right-1/4 w-72 h-72 bg-gold/8 blur-3xl rounded-full pointer-events-none" />
         <Container className="relative">
           <FadeIn>
             <div className="text-center mb-16">
-              <p className="text-sm font-semibold tracking-widest text-gold-light uppercase mb-3">Transparent Pricing</p>
-              <h2 className="text-3xl sm:text-4xl font-black mb-4">Simple, One-Time Annual Fee</h2>
-              <p className="text-white/65 max-w-xl mx-auto">
-                No monthly subscriptions. No per-click fees. Pay once and your listing is live for a full 12-month term.
-              </p>
+              <p className="text-sm font-semibold tracking-widest text-teal-light uppercase mb-3">Transparent Pricing</p>
+              <h2 className="race-head text-3xl sm:text-4xl mb-4 text-pearl">Simple, One-Time Annual Fee</h2>
+              <p className="text-muted max-w-xl mx-auto">No subscriptions. No per-click fees. Pay once and your listing runs a full 12-month term.</p>
             </div>
           </FadeIn>
 
-          {/* Pre-launch callout */}
+          {/* Pre-launch callout — boat pattern */}
           <FadeIn delay={0.1}>
-            <div className="relative overflow-hidden bg-gradient-to-r from-gold/15 via-gold/10 to-gold/15 border border-gold/30 rounded-2xl p-6 mb-14 text-center max-w-2xl mx-auto">
-              <div className="absolute inset-0 animate-gradient bg-gradient-to-r from-transparent via-gold/5 to-transparent pointer-events-none" />
-              <p className="text-gold font-bold text-lg mb-1">⚡ Pre-Launch Special</p>
-              <p className="text-white/80 text-sm">
-                Sign up before our August 2026 launch and secure your listing at pre-launch pricing —
-                a full 12-month term at the standard annual rate.
+            <div className="relative overflow-hidden border border-gold/30 rounded-2xl p-6 mb-14 text-center max-w-2xl mx-auto bg-gold/[0.06]">
+              <div className="absolute inset-0 animate-gradient bg-gradient-to-r from-transparent via-gold/10 to-transparent pointer-events-none" />
+              <p className="text-gold-light race-head text-xl mb-1 relative">Pre-Launch Special</p>
+              <p className="text-pearl/80 text-sm relative">
+                Reserve before our August 2026 launch and lock in your city at the standard annual price — a full 12-month term.
               </p>
             </div>
           </FadeIn>
@@ -280,14 +234,18 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto items-start">
             {/* Basic */}
             <FadeIn delay={0.15}>
-              <div className="glass rounded-2xl p-8 hover:-translate-y-1 transition-all duration-300">
-                <h3 className="font-black text-xl mb-1">Basic Listing</h3>
-                <p className="text-white/55 text-sm mb-6">Standard directory placement</p>
+              <div className="glass rounded-2xl p-8 hover:-translate-y-1.5 transition-all duration-300 h-full">
+                <h3 className="race-head text-2xl mb-1 text-pearl">Basic Listing</h3>
+                <p className="text-muted text-sm mb-6">Standard directory placement</p>
                 <div className="mb-6">
-                  <span className="text-4xl font-black text-white">$289</span>
-                  <span className="text-white/55 ml-2 text-sm">/ city / year</span>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xl text-muted line-through tabular-nums">$578</span>
+                    <span className="text-[11px] font-bold text-gold bg-gold/15 border border-gold/30 rounded px-2 py-0.5 uppercase tracking-wide">50% Off</span>
+                  </div>
+                  <span className="race-head text-5xl font-light text-pearl tabular-nums">$289</span>
+                  <span className="text-muted ml-2 text-sm">/ city / year</span>
                 </div>
-                <ul className="space-y-3 text-sm text-white/70 mb-8">
+                <ul className="space-y-3 text-sm text-pearl/75 mb-8">
                   {[
                     "Practice profile page",
                     "Specialty & services listing",
@@ -295,43 +253,47 @@ export default function HomePage() {
                     "Contact information",
                     "Practice description",
                   ].map((f) => (
-                    <li key={f} className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-teal flex-shrink-0" />
-                      {f}
-                    </li>
+                    <li key={f} className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-teal flex-shrink-0" />{f}</li>
                   ))}
                 </ul>
                 <Button href="/apply" variant="outline-light" size="md" className="w-full">Get Basic Listing</Button>
               </div>
             </FadeIn>
 
-            {/* Featured */}
+            {/* Featured — gold tide-ring, exact boat pattern */}
             <FadeIn delay={0.25}>
-              <div className="relative mt-6 md:mt-0 rounded-2xl p-[1px] bg-gradient-to-br from-teal via-teal/60 to-teal/30 glow-teal">
+              <div className="relative rounded-2xl glow-gold mt-6 md:mt-0">
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap z-10">
-                  <span className="bg-teal text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg shadow-teal/40">
-                    Featured — Only 1 Per City
+                  <span className="bg-gold text-navy-dark text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg shadow-gold/30">
+                    Most Visible — 1 Per City
                   </span>
                 </div>
-                <div className="bg-navy-dark/95 rounded-2xl p-8 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-teal/10 blur-2xl rounded-full pointer-events-none" />
-                  <h3 className="font-black text-xl mb-1 text-white">Featured Listing</h3>
-                  <p className="text-white/55 text-sm mb-6">Premium placement + spotlight badge</p>
+                <div className="bg-navy-dark/95 rounded-2xl p-8 relative overflow-hidden border border-gold/40">
+                  <div className="absolute top-0 right-0 w-40 h-40 bg-gold/10 blur-2xl rounded-full pointer-events-none" />
+                  <h3 className="race-head text-2xl mb-1 text-pearl flex items-center gap-2">
+                    <Star className="h-5 w-5 fill-gold text-gold" /> Featured Listing
+                  </h3>
+                  <p className="text-muted text-sm mb-6">Premium placement + spotlight badge</p>
                   <div className="mb-6">
-                    <span className="text-4xl font-black text-gradient-teal">$689</span>
-                    <span className="text-white/55 ml-2 text-sm">/ city / year</span>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xl text-muted line-through tabular-nums">+$1,378</span>
+                      <span className="text-[11px] font-bold text-gold bg-gold/15 border border-gold/30 rounded px-2 py-0.5 uppercase tracking-wide">50% Off</span>
+                    </div>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-muted text-lg font-semibold">+</span>
+                      <span className="race-head text-5xl font-light text-foil tabular-nums">$689</span>
+                      <span className="text-muted ml-1 text-sm">/ city</span>
+                    </div>
                   </div>
-                  <ul className="space-y-3 text-sm text-white/80 mb-8 relative">
+                  <ul className="space-y-3 text-sm text-pearl/85 mb-8 relative">
                     {[
                       "Everything in Basic",
                       "Featured badge + top placement",
                       "Highlighted in search results",
                       "Only 1 available per city",
+                      "Additional cities at 50% off ($345)",
                     ].map((f) => (
-                      <li key={f} className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-teal flex-shrink-0" />
-                        {f}
-                      </li>
+                      <li key={f} className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-gold flex-shrink-0" />{f}</li>
                     ))}
                   </ul>
                   <Button href="/apply" variant="primary" size="md" className="w-full">Get Featured Listing</Button>
