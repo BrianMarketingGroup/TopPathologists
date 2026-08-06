@@ -1,7 +1,7 @@
 import { google } from "googleapis";
 import type { ApplyFormData } from "./schema";
 import type { ContactFormData } from "./schema";
-import { calculateQuote, formatCurrency } from "./pricing";
+import { calculateQuoteLegacy, formatCurrency } from "./pricing";
 import { getGoogleAuth } from "./google";
 
 /*
@@ -141,7 +141,7 @@ export async function appendLead(
     "Billing Address", "Billing City", "Billing State", "Billing ZIP",
   ]);
 
-  const quote = calculateQuote({ locations: data.locations, featuredLocations: data.featuredLocations });
+  const quote = calculateQuoteLegacy({ locations: data.locations, featuredLocations: data.featuredLocations });
 
   const pricingBreakdown = [
     ...quote.lineItems.map((li) => `${li.label}: ${formatCurrency(li.amount)}`),

@@ -1,3 +1,5 @@
 # Non-secret Cloud Run env vars (secrets go in Secret Manager via --set-secrets).
 LEADS_SHEET_ID: "1bptsGWCrOkJ1hOFhI2a-dLarZxtuJ7tyYbXwYUqnWiE"
 NEXT_PUBLIC_SITE_URL: "https://toppathologists.com"
+BIG_SWING_BFF_URL: "https://big-swing-bff-620435948703.us-central1.run.app"
+BIG_SWING_PLATFORM_ID: "29"
