@@ -3,13 +3,10 @@
   "configurations": [
     {
       "name": "toppathologists",
-      "runtimeExecutable": "/opt/homebrew/bin/pnpm",
+      "runtimeExecutable": "pnpm",
       "runtimeArgs": ["run", "dev"],
       "port": 3205,
-      "autoPort": true,
-      "env": {
-        "PATH": "/opt/homebrew/opt/node@20/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
-      }
+      "autoPort": true
     }
   ]
 }

@@ -24,6 +24,22 @@
   --color-foreground: #eaf4f0;
   --color-muted: #7fa096;
   --color-border: #163d2e;
+
+  /* Wizard theme aliases — required by components/checkout/** which uses
+     bg-bg / text-dark / text-primary / text-accent(*) / bg-accent / etc.
+     These map the wizard's semantic tokens onto this site's actual palette
+     so the checkout renders with the site's real navy/gold theme instead of
+     falling back to browser defaults. */
+  --color-bg: var(--color-pearl);
+  --color-dark: var(--color-navy);
+  --color-primary: var(--color-navy);
+  --color-primary-light: var(--color-navy-light);
+  --color-primary-dark: var(--color-navy-dark);
+  --color-accent: var(--color-gold);
+  --color-accent-light: var(--color-gold-light);
+  --color-accent-dark: var(--color-gold-dark);
+  --color-danger: #b91c1c;
+
   --font-display: "Georgia", "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
