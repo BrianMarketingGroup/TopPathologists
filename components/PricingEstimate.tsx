@@ -1,6 +1,6 @@
 "use client";
 
-import { calculateQuote, formatCurrency } from "@/lib/pricing";
+import { calculateQuoteLegacy, formatCurrency } from "@/lib/pricing";
 
 interface PricingEstimateProps {
   locations: { city: string; state: string }[];
@@ -9,7 +9,7 @@ interface PricingEstimateProps {
 
 export default function PricingEstimate({ locations, featuredLocations }: PricingEstimateProps) {
   const validLocations = locations.filter((l) => l.city && l.state);
-  const quote = calculateQuote({ locations: validLocations, featuredLocations });
+  const quote = calculateQuoteLegacy({ locations: validLocations, featuredLocations });
 
   if (validLocations.length === 0) return null;
 

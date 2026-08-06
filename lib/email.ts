@@ -1,6 +1,6 @@
 import sgMail from "@sendgrid/mail";
 import type { ApplyFormData, ContactFormData } from "./schema";
-import { calculateQuote, formatCurrency } from "./pricing";
+import { calculateQuoteLegacy, formatCurrency } from "./pricing";
 import { siteConfig } from "@/site.config";
 
 const {
@@ -37,7 +37,7 @@ export async function sendLeadEmail(
   }
   init();
 
-  const quote = calculateQuote({ locations: data.locations, featuredLocations: data.featuredLocations });
+  const quote = calculateQuoteLegacy({ locations: data.locations, featuredLocations: data.featuredLocations });
   const divider = "─".repeat(52);
 
   const text = `
